@@ -1,0 +1,51 @@
+# --- secrets / local config -------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+credentials.json
+.netrc
+
+# --- AI assistant instructions & state --------------------------------------
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+.claude/
+.cursor/
+.cursorrules
+.cursorignore
+.aider*
+.github/copilot-instructions.md
+.continue/
+.windsurfrules
+.mcp.json
+.roo/
+.clinerules
+
+# --- dependencies / build ---------------------------------------------------
+node_modules/
+dist/
+build/
+*.tgz
+.cache/
+
+# --- logs -------------------------------------------------------------------
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# --- editors ----------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- OS ---------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini

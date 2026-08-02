@@ -1,0 +1,347 @@
+/* Main menu, mission select and settings screens. */
+
+/* --- ambient backdrop -------------------------------------------------- */
+
+.ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: var(--menu-ambient-opacity);
+  pointer-events: none;
+}
+
+.ambient-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--menu-veil);
+  pointer-events: none;
+}
+
+/* --- menu layout ------------------------------------------------------- */
+
+/* Only the background — `position` must stay with `.screen`, or the id's higher
+   specificity drops `inset: 0` and the screen collapses to its content height. */
+#screen-menu {
+  background: var(--bg-flat);
+}
+
+.menu {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-6);
+  padding: var(--sp-7) var(--sp-5);
+  text-align: center;
+}
+
+.menu-hero .wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 700;
+  letter-spacing: 0.07em; /* system-ui is narrower than the old display face */
+  line-height: 1;
+  margin: var(--sp-3) 0 var(--sp-3);
+  background: linear-gradient(96deg, #f25a2d, #8a76e8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.menu-hero .tagline {
+  max-width: 46ch;
+  margin: 0 auto;
+  color: var(--text-dim);
+  font-size: var(--text-md);
+}
+
+/* --- continue strip ---------------------------------------------------- */
+
+.menu-continue {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-5);
+  border-radius: var(--r-full);
+  background: var(--surface-glass);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow);
+  text-align: left;
+  max-width: 100%;
+}
+
+.menu-continue:empty {
+  display: none;
+}
+
+.menu-continue .cont-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.menu-continue .cont-name {
+  font-weight: 600;
+  font-size: var(--text-md);
+}
+
+/* --- the three doors --------------------------------------------------- */
+
+.menu-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(228px, 1fr));
+  gap: var(--sp-4);
+  width: min(100%, 940px);
+}
+
+.door {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  padding: var(--sp-5);
+  border-radius: var(--r-xl);
+  border: 1.5px solid var(--line);
+  background: var(--surface-glass);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  text-align: left;
+  overflow: hidden;
+  transition: transform var(--dur-mid) var(--ease),
+              border-color var(--dur-fast), box-shadow var(--dur-mid);
+}
+
+.door::after {
+  content: '';
+  position: absolute;
+  inset: auto -30% -60% auto;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--door-tint) 26%, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+.door:hover {
+  transform: translateY(-3px);
+  border-color: var(--door-tint);
+  box-shadow: var(--shadow-lg);
+}
+
+.door .door-icon {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.door .door-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.door .door-desc {
+  font-size: var(--text-base);
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.door .door-meta {
+  margin-top: auto;
+  padding-top: var(--sp-3);
+  width: 100%;
+}
+
+.menu-foot {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* --- mission select ---------------------------------------------------- */
+
+.content-col {
+  width: min(100%, var(--content-max));
+  margin: 0 auto;
+  padding: var(--sp-6) var(--sp-5) var(--sp-8);
+}
+
+.chapter {
+  margin-bottom: var(--sp-7);
+}
+
+.chapter-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-2);
+}
+
+.chapter-head .chapter-icon {
+  font-size: 20px;
+}
+
+.chapter-head h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.chapter-head .chapter-sub {
+  font-size: var(--text-sm);
+  color: var(--text-faint);
+}
+
+.chapter-blurb {
+  font-size: var(--text-base);
+  color: var(--text-dim);
+  max-width: 66ch;
+  margin-bottom: var(--sp-4);
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  gap: var(--sp-3);
+}
+
+.mission-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border-radius: var(--r-lg);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  text-align: left;
+  transition: transform var(--dur-fast), border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.mission-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow);
+}
+
+.mission-card.is-done {
+  border-color: color-mix(in srgb, var(--good) 45%, var(--line));
+}
+
+.mission-card .mc-top {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.mission-card .mc-icon {
+  font-size: 22px;
+  line-height: 1;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  flex: none;
+}
+
+.mission-card .mc-name {
+  font-weight: 600;
+  font-size: var(--text-md);
+  flex: 1;
+}
+
+.mission-card .mc-desc {
+  font-size: var(--text-sm);
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.mission-card .mc-foot {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: var(--sp-1);
+}
+
+/* --- settings ---------------------------------------------------------- */
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4) 0;
+  border-bottom: 1px solid var(--line-soft);
+  flex-wrap: wrap;
+}
+
+.setting-row:last-child {
+  border-bottom: none;
+}
+
+.setting-row .setting-text {
+  flex: 1;
+  min-width: 220px;
+}
+
+.setting-row .setting-title {
+  font-weight: 600;
+  font-size: var(--text-md);
+}
+
+.setting-row .setting-desc {
+  font-size: var(--text-sm);
+  color: var(--text-dim);
+}
+
+.about-prose {
+  max-width: 68ch;
+  font-size: var(--text-md);
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+.about-prose h4 {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  margin: var(--sp-5) 0 var(--sp-2);
+}
+
+.about-prose p + p {
+  margin-top: var(--sp-3);
+}
+
+.about-prose code {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: var(--r-xs);
+}
+
+@media (max-width: 720px) {
+  .menu {
+    justify-content: flex-start;
+    gap: var(--sp-5);
+    padding: var(--sp-6) var(--sp-4);
+  }
+
+  .menu-continue {
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: var(--r-lg);
+    padding: var(--sp-4);
+  }
+}

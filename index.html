@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>TRAJECTORY</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Ein lebendes Sonnensystem in echter Zeit — Bahnmechanik lernen, indem man sie fliegt.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/menu.css">
+<link rel="stylesheet" href="styles/academy.css">
+<link rel="stylesheet" href="styles/flight.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ==================================================== MAIN MENU ==== -->
+  <section class="screen" id="screen-menu" aria-label="Hauptmenü">
+    <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
+    <div class="ambient-veil" aria-hidden="true"></div>
+    <div class="menu">
+      <header class="menu-hero">
+        <p class="eyebrow">Echte Ephemeriden · 1800 – 2050 · N-Körper-Integration</p>
+        <h1 class="wordmark">TRAJECTORY</h1>
+        <p class="tagline">
+          Ein lebendes Sonnensystem, das im echten Datum und in echter Zeit tickt.
+          Lerne die Bahnmechanik, indem du sie fliegst.
+        </p>
+      </header>
+
+      <div class="menu-continue" id="menuContinue"></div>
+      <nav class="menu-cards" id="menuCards"></nav>
+
+      <footer class="menu-foot">
+        <button class="btn btn--ghost btn--sm" data-nav="settings">⚙️ Einstellungen</button>
+        <button class="btn btn--ghost btn--sm" data-nav="about">ℹ️ Über das Modell</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ================================================ MISSION SELECT ==== -->
+  <section class="screen" id="screen-missions" aria-label="Missionen">
+    <header class="topnav">
+      <button class="back-btn" data-nav="menu">← Menü</button>
+      <div>
+        <h2>Missionen</h2>
+        <div class="topnav-sub">Vier Kapitel, von der ersten Umlaufbahn bis in die Sonnenkorona.</div>
+      </div>
+      <div class="topnav-spacer"></div>
+      <div class="progress" style="width:200px" id="missionsProgress"></div>
+    </header>
+    <div class="scroll-area">
+      <div class="content-col" id="missionList"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================= ACADEMY ==== -->
+  <section class="screen" id="screen-academy" aria-label="Akademie">
+    <header class="topnav">
+      <button class="back-btn" data-nav="menu">← Menü</button>
+      <div>
+        <h2>Akademie</h2>
+        <div class="topnav-sub">Die Formeln hinter jeder Mission — ohne Zeitdruck.</div>
+      </div>
+    </header>
+    <div class="academy">
+      <aside class="lesson-nav" id="lessonNav" aria-label="Lektionen"></aside>
+      <div class="lesson-body" id="lessonBody"></div>
+    </div>
+  </section>
+
+  <!-- ====================================================== SETTINGS ==== -->
+  <section class="screen" id="screen-settings" aria-label="Einstellungen">
+    <header class="topnav">
+      <button class="back-btn" data-nav="menu">← Menü</button>
+      <div><h2>Einstellungen</h2></div>
+    </header>
+    <div class="scroll-area">
+      <div class="content-col" id="settingsBody" style="max-width:720px"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= ABOUT ==== -->
+  <section class="screen" id="screen-about" aria-label="Über das Modell">
+    <header class="topnav">
+      <button class="back-btn" data-nav="menu">← Menü</button>
+      <div><h2>Über das Modell</h2></div>
+    </header>
+    <div class="scroll-area">
+      <div class="content-col">
+        <div class="about-prose">
+          <p>
+            TRAJECTORY rechnet nicht mit Kepler-Ellipsen, sondern integriert die Bahn deines Fluggeräts
+            Schritt für Schritt im Gravitationsfeld von Sonne, allen acht Planeten und dem Mond —
+            mit einem Runge-Kutta-Verfahren vierter Ordnung und adaptiver Schrittweite.
+          </p>
+
+          <h4>Woher die Planetenpositionen kommen</h4>
+          <p>
+            Aus den <em>approximate Keplerian elements</em> des JPL (Standish), die zwischen 1800 und 2050
+            gültig sind. Deshalb endet der Kalender in dieser App am 30-12-2049. Der Mond läuft nach einer
+            Theorie niedriger Genauigkeit. Beides ist genau genug, dass echte Startfenster hier
+            tatsächlich am richtigen Tag liegen.
+          </p>
+
+          <h4>Was vereinfacht ist</h4>
+          <p>
+            Alles spielt sich in der Ebene der Ekliptik ab — Bahnneigungen fehlen. Der Aufstieg durch die
+            Atmosphäre ist eine reine Animation; die Physik beginnt in 300 km Höhe mit einem sofortigen
+            Geschwindigkeitssprung statt einer endlichen Brenndauer. Es gibt keine Treibstoffmasse und
+            keine Raketengleichung.
+          </p>
+
+          <h4>Was daraus folgt</h4>
+          <p>
+            Für eine Mondmission kosten diese Vereinfachungen Stunden, für eine Marsmission Tage. Für das
+            Verständnis der Mechanik kosten sie nichts: Startfenster, Phasenwinkel, Swing-bys und die
+            Tatsache, dass der Merkur teurer ist als der Mars, sind hier alle echt.
+          </p>
+
+          <h4>Zeit</h4>
+          <p>
+            Alle Zeitangaben sind UTC. Die Bodenansicht zeigt zusätzlich die wahre Ortszeit am Cape,
+            berechnet aus dessen geografischer Länge.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== FLIGHT ==== -->
+  <section class="screen" id="screen-flight" aria-label="Flug">
+    <div class="flight">
+
+      <aside class="flight-panel">
+        <div class="panel-head">
+          <button class="back-btn btn--sm" data-nav="back" title="Zurück">←</button>
+          <span class="ph-icon" id="phIcon">🛰️</span>
+          <div style="flex:1;min-width:0">
+            <div class="ph-name" id="phName">Mission</div>
+            <div class="ph-level" id="phLevel"></div>
+          </div>
+        </div>
+
+        <div class="panel-scroll">
+          <div class="segmented mode-switch" id="modeSwitch">
+            <button data-mode="learn">🎓 Lernmodus</button>
+            <button data-mode="play">🎮 Spielmodus</button>
+          </div>
+
+          <div class="goal-box" id="goalBox"></div>
+
+          <div class="assist-row">
+            <button class="btn btn--accent" id="templateBtn">✨ Vorlage laden</button>
+            <button class="btn" id="hintBtn">💡 Tipp</button>
+          </div>
+          <div class="hint-list" id="hintList"></div>
+
+          <div id="practiceSlot"></div>
+
+          <div class="section-label">Rakete</div>
+          <div class="field">
+            <div class="field-row">
+              <span class="field-label">Startgeschwindigkeit</span>
+              <span class="field-value" id="valPg"></span>
+            </div>
+            <input type="range" id="inpPg" min="6.8" max="16.5" step="0.005" value="7.726"
+                   aria-label="Startgeschwindigkeit in km/s">
+            <div class="zone-scale">
+              <span>Orbit 7,7</span><span>Mond 10,9</span><span>Mars 12</span>
+              <span>Venus 11,9</span><span>Jupiter 16,3</span>
+            </div>
+            <div class="field-hint">
+              Geschwindigkeit relativ zur Erde nach dem Start. Gezielt wird über das Start<b>datum</b>
+              und &ndash; unter Erweitert &ndash; über die <b>Abflugrichtung</b>.
+            </div>
+          </div>
+
+          <details class="advanced" id="advanced">
+            <summary>Erweiterte Einstellungen</summary>
+            <div class="advanced-body">
+              <div class="field">
+                <div class="field-row">
+                  <span class="field-label">Abflugrichtung</span>
+                  <span class="field-value" id="valDir"></span>
+                </div>
+                <input type="range" id="inpDir" min="0" max="359" step="1" value="0"
+                       aria-label="Abflugrichtung in Grad">
+                <div class="field-hint">
+                  In welche Richtung du davonfliegst. 0° = in Richtung der Erdbahnbewegung. Echte Missionen
+                  stellen das ein, indem sie wählen, an welcher Stelle der Parkbahn gezündet wird &ndash;
+                  deshalb können sie an weit mehr Tagen starten, als eine feste Richtung zulässt.
+                </div>
+              </div>
+              <div class="field">
+                <div class="field-row">
+                  <span class="field-label">Zielkorrektur</span>
+                  <span class="field-value" id="valRad"></span>
+                </div>
+                <input type="range" id="inpRad" min="-1.5" max="1.5" step="0.005" value="0"
+                       aria-label="Zielkorrektur in km/s">
+                <div class="field-hint">
+                  Zusatzgeschwindigkeit von der Sonne weg (+) oder zu ihr hin (−). Feinjustiert, wo du die
+                  Zielbahn kreuzt.
+                </div>
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="inpBurnOn"> Kurskorrektur-Brennmanöver planen
+              </label>
+              <div id="burnBox" hidden>
+                <div class="field">
+                  <div class="field-row">
+                    <span class="field-label">Brennzeitpunkt nach Start</span>
+                    <span class="field-value" id="valBt"></span>
+                  </div>
+                  <input type="number" id="inpBt" min="0.005" max="320" step="0.001" value="0.221">
+                </div>
+                <div class="field">
+                  <div class="field-row">
+                    <span class="field-label">Brennstärke</span>
+                    <span class="field-value" id="valBdv"></span>
+                  </div>
+                  <input type="range" id="inpBdv" min="-2" max="2" step="0.005" value="1.46"
+                         aria-label="Brennstärke in km/s">
+                  <div class="field-hint">
+                    Zündet entlang deiner Bahn um den nächstgelegenen großen Körper. Positiv beschleunigt,
+                    negativ bremst (so wirst du vom Mond eingefangen).
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="panel-launch">
+          <button class="btn btn--primary btn--lg btn--block" id="launchBtn">🚀 START</button>
+          <div class="launch-when" id="launchWhen"></div>
+        </div>
+      </aside>
+
+      <main class="flight-main">
+        <div class="stage" id="stage">
+          <canvas id="canvas"></canvas>
+
+          <div class="view-tabs" id="viewTabs">
+            <button data-view="ground">BODEN</button>
+            <button data-view="earth">ERDE · MOND</button>
+            <button data-view="solar">SONNENSYSTEM</button>
+          </div>
+
+          <div class="status-chip">
+            <div class="sc-main"><span class="sc-pulse" id="statusPulse"></span><span id="statusMain">Auf der Rampe</span></div>
+            <div class="sc-sub" id="statusSub">Bereit, wenn du es bist</div>
+          </div>
+
+          <div class="zoom-buttons">
+            <button id="zoomIn" title="Heranzoomen" aria-label="Heranzoomen">+</button>
+            <button id="zoomOut" title="Herauszoomen" aria-label="Herauszoomen">−</button>
+          </div>
+
+          <div class="pan-hint" id="panHint">✋ Ziehen zum Bewegen · Scrollen zum Zoomen</div>
+          <button class="auto-cam" id="autoCam">⤾ AUTO-KAMERA</button>
+          <div class="toast" id="toast"></div>
+
+          <div class="overlay" id="overlay">
+            <div class="result-card" id="resultCard" role="dialog" aria-modal="true">
+              <div class="rc-status" id="rcStatus"></div>
+              <h3 id="rcTitle"></h3>
+              <p class="rc-text" id="rcText"></p>
+              <div class="stat-grid" id="rcStats"></div>
+              <div id="rcMath"></div>
+              <div class="result-actions">
+                <button class="btn" id="rcAgain">↻ Zurück zum Start</button>
+                <button class="btn" id="rcMissions">Missionen</button>
+                <button class="btn btn--primary" id="rcClose">Weiter</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timebar">
+          <button class="tb-round" id="reverseBtn" title="Zeitrichtung umkehren">◀◀</button>
+          <button class="tb-round is-on" id="playBtn" title="Abspielen / Pause">❚❚</button>
+          <div class="speed-row" id="speedRow"></div>
+          <button class="btn btn--mono" id="nowBtn">⌂ JETZT</button>
+          <button class="btn btn--mono" id="dateBtn">🗓 DATUM</button>
+
+          <div class="date-pop" id="datePop" hidden>
+            <div class="dp-row">
+              <input type="date" id="jumpDate" min="1800-01-02" max="2049-12-30">
+              <input type="time" id="jumpTime" value="12:00">
+            </div>
+            <div class="dp-chips">
+              <button data-days="-30">−1 Mon</button>
+              <button data-days="-7">−1 Wo</button>
+              <button data-days="-1">−1 Tag</button>
+              <button data-days="1">+1 Tag</button>
+              <button data-days="7">+1 Wo</button>
+              <button data-days="30">+1 Mon</button>
+            </div>
+            <button class="btn btn--primary btn--block btn--sm" id="jumpGo">Zu Datum springen</button>
+            <div class="dp-note">Planetenpositionen exakt 1800 – 2050</div>
+          </div>
+
+          <div class="tb-clock" id="clockBtn" title="Datum &amp; Uhrzeit setzen">
+            <div class="tb-date" id="clockDate">—</div>
+            <div class="tb-time" id="clockTime">—</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

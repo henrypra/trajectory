@@ -1,0 +1,14 @@
+{
+  "name": "trajectory",
+  "version": "2.0.0",
+  "description": "Ein lebendes Sonnensystem in echter Zeit — Bahnmechanik lernen, indem man sie fliegt.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "npm run test:physics && npm run test:reports && npm run test:wiring",
+    "test:physics": "node tools/smoke.mjs",
+    "test:reports": "node tools/report-check.mjs",
+    "test:wiring": "node tools/domcheck.mjs"
+  }
+}
